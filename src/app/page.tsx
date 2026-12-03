@@ -4,6 +4,7 @@ import { LocalBusinessSolutions } from "@/components/LocalBusinessSolutions";
 import { ProcessBuildLog } from "@/components/ProcessBuildLog";
 import { EngagementContact } from "@/components/EngagementContact";
 import { MobileNav } from "@/components/MobileNav";
+import { SITE_URL } from "@/lib/site";
 import {
   FAQ_ITEMS,
   FinalCallToAction,
@@ -14,15 +15,12 @@ import {
   StudioServices,
 } from "@/components/StudioSections";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SITE_URL).toString().replace(/\/$/, "")
-  : undefined;
-
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": ["ProfessionalService", "LocalBusiness"],
   name: "Huu Huy Lab",
-  ...(SITE_URL ? { url: SITE_URL, image: `${SITE_URL}/showcase/logistics.png` } : {}),
+  url: SITE_URL,
+  image: `${SITE_URL}/showcase/logistics.png`,
   description:
     "Thiết kế website, phần mềm quản lý và ứng dụng cho doanh nghiệp địa phương tại Vĩnh Long và ĐBSCL.",
   telephone: "+84782882729",
@@ -63,7 +61,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "Trang chủ",
-      ...(SITE_URL ? { item: SITE_URL } : {}),
+      item: SITE_URL,
     },
   ],
 };

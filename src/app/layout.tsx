@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Newsreader } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -16,17 +17,9 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SITE_URL).toString().replace(/\/$/, "")
-  : undefined;
-
 export const metadata: Metadata = {
-  ...(SITE_URL
-    ? {
-        metadataBase: new URL(SITE_URL),
-        alternates: { canonical: SITE_URL },
-      }
-    : {}),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: SITE_URL },
   title: "Thiết kế website Vĩnh Long | Huu Huy Lab",
   description:
     "Thiết kế website & phần mềm tại Vĩnh Long cho doanh nghiệp địa phương. Làm website bán nông sản, quản lý bán hàng và app; báo giá rõ, trả theo mốc.",
@@ -45,29 +38,25 @@ export const metadata: Metadata = {
     title: "Thiết kế website Vĩnh Long | Huu Huy Lab",
     description:
       "Làm website, phần mềm quản lý và app theo phạm vi rõ ràng. Trao đổi trực tiếp với đội ngũ địa phương tại Vĩnh Long.",
-    ...(SITE_URL ? { url: SITE_URL } : {}),
+    url: SITE_URL,
     siteName: "Huu Huy Lab",
     locale: "vi_VN",
     type: "website",
-    ...(SITE_URL
-      ? {
-          images: [
-            {
-              url: `${SITE_URL}/showcase/logistics.png`,
-              width: 2400,
-              height: 1440,
-              alt: "Minh họa giao diện phần mềm quản lý đơn hàng",
-            },
-          ],
-        }
-      : {}),
+    images: [
+      {
+        url: `${SITE_URL}/showcase/logistics.png`,
+        width: 2400,
+        height: 1440,
+        alt: "Minh họa giao diện phần mềm quản lý đơn hàng",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Thiết kế website Vĩnh Long | Huu Huy Lab",
     description:
       "Website, phần mềm quản lý và app cho doanh nghiệp Vĩnh Long. Phạm vi rõ, thanh toán từng mốc.",
-    ...(SITE_URL ? { images: [`${SITE_URL}/showcase/logistics.png`] } : {}),
+    images: [`${SITE_URL}/showcase/logistics.png`],
   },
   robots: {
     index: true,
