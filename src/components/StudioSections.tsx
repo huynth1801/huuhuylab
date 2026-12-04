@@ -267,14 +267,46 @@ export function ProjectProof() {
       <div className="content-width">
         <div className="section-heading proof-heading">
           <div>
-            <p className="eyebrow">Một vài hướng giao diện</p>
-            <h2>Minh họa cách trình bày sản phẩm và quy trình.</h2>
+            <p className="eyebrow">Dự án website</p>
+            <h2>Một cửa hàng trực tuyến đang hoạt động.</h2>
           </div>
           <p>
-            Hình ảnh bên dưới chỉ là minh họa giao diện, không đại diện cho dự án đã triển khai
-            hay kết quả kinh doanh.
+            Thuy Shop là website bán hàng thực tế. Các màn hình phía dưới là minh họa giao diện,
+            không đại diện cho dự án khách hàng.
           </p>
         </div>
+        <a
+          className="live-project"
+          href="https://thuyshop.store/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Mở website Thuy Shop trong thẻ mới"
+        >
+          <div className="live-project-preview" aria-hidden="true">
+            <div className="live-project-topline">
+              <span>THUY SHOP.</span>
+              <span className="live-indicator"><i /> WEBSITE ĐANG HOẠT ĐỘNG</span>
+            </div>
+            <div className="live-project-menu">SẢN PHẨM <span>ĐƠN MUA</span> <span>BỘ SƯU TẬP</span> <span>BLOG</span></div>
+            <div className="live-project-hero">
+              <span>ĐỒ DÙNG HÀNG NGÀY ĐƯỢC CHỌN KỸ</span>
+              <strong>Chọn ít.<br />Dùng lâu.</strong>
+              <i>THUYSHOP.STORE ↗</i>
+            </div>
+            <span className="live-project-orbit" />
+          </div>
+          <div className="live-project-copy">
+            <div>
+              <p className="eyebrow">Thương mại điện tử · Thuy Shop</p>
+              <h3>Cửa hàng trực tuyến cho đồ dùng hằng ngày</h3>
+              <p>
+                Danh mục sản phẩm, bộ sưu tập, blog và giỏ hàng; giao hàng miễn phí từ 99K,
+                đổi trả trong 14 ngày theo thông tin trên website.
+              </p>
+            </div>
+            <span className="live-project-action">Xem website <ArrowUpRight aria-hidden="true" /></span>
+          </div>
+        </a>
         <div className="case-grid">
           {VISUAL_EXAMPLES.map((study, index) => (
             <article className={`case-item case-item-${index + 1}`} key={study.image}>
